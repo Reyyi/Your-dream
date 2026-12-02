@@ -179,7 +179,7 @@ export function ZenModeOverlay() {
           </p>
 
           <p className="mt-4 text-[0.65rem] tracking-[0.25em] text-white/30 italic">
-            ruang hening untuk beristirahat
+            ruang santai buat istirahat sebentar
           </p>
         </div>
 

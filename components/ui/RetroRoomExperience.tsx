@@ -618,7 +618,7 @@ export function RetroRoomExperience() {
                 RUANG NOSTALGIA
               </span>
               <span className="text-[0.68rem] text-white/60">
-                Koleksi barang-barang klasik dan sudut santai bernuansa masa lalu
+                Sudut santai isi barang-barang klasik yang masih asik dicoba
               </span>
             </div>
           </div>

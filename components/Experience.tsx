@@ -47,7 +47,7 @@ export function Experience({
         }`}
       >
         <p className="mb-3 text-[0.62rem] uppercase tracking-[0.3em] text-white/70">
-          tempat singgah untuk rehat sejenak
+          tempat mampir buat rehat sebentar
         </p>
         <h1 className="font-display text-6xl font-normal leading-[0.9] tracking-[-0.04em] text-[#fff5e6] sm:text-7xl lg:text-[6rem]">
           Your
@@ -55,21 +55,21 @@ export function Experience({
           Dream.
         </h1>
         <p className="home-hero-copy mt-5 max-w-[22rem] text-sm leading-6 text-white/80 sm:text-base">
-          Tempat singgah untuk membaca cerita pendek, menyimpan catatan mimpi, atau sekadar menatap langit malam saat kamu butuh istirahat.
+          Tempat santai buat baca cerita pendek, nyimpen catatan mimpi, atau sekadar mandangin langit malam pas lagi butuh istirahat.
         </p>
         <div className="home-hero-actions mt-6 flex max-w-[28rem] flex-wrap items-center gap-2.5 sm:gap-3">
           <Link
             className="dream-home-primary"
             href="/perpustakaan"
           >
-            <span>Buka sebuah buku</span>
+            <span>Baca sebuah buku</span>
             <span aria-hidden="true">↗</span>
           </Link>
           <Link
             className="dream-home-secondary"
             href="/mini-games"
           >
-            Jelajahi sebentar
+            Main sebentar
           </Link>
           <Link className="dream-home-journal" href="/jurnal">
             Tulis mimpimu <span aria-hidden="true">↗</span>

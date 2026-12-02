@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { TimeCapsuleExperience } from "@/components/ui/TimeCapsuleExperience";
 
 export const metadata: Metadata = {
-  title: "Kapsul Waktu Antarbintang | Your Dream",
+  title: "Kapsul Waktu | Your Dream",
   description:
-    "Ruang sunyi untuk mengukir pesan, refleksi ketabahan, dan harapanmu mengarungi samudra waktu abadi.",
+    "Tempat nyimpen pesan, harapan, dan cerita buat dirimu di masa depan.",
 };
 
 export default function TimeCapsulePage() {

@@ -165,25 +165,25 @@ export const PHONE_RECORDS: PhoneRecord[] = [
     digit: 1,
     label: "Pojok Musik & Akustik",
     message:
-      "Halo di sana. Tahukah kamu bahwa jarum piringan hitam membaca gelombang fisik langsung dari dinding alur vinil tanpa digitalisasi sama sekali? Nikmati alunan musik hangat ini.",
+      "Halo! Tau nggak, jarum piringan hitam itu sebenernya baca getaran fisik langsung dari lekukan vinilnya tanpa proses digital sama sekali? Santai dulu sambil dengerin musiknya.",
   },
   {
     digit: 2,
     label: "Warta Cuaca Kota Malam",
     message:
-      "Stasiun pengamat cuaca melaporkan: Suhu luar ruangan 21 derajat Celsius dengan rintik hujan lembut. Ruangan retro ini adalah tempat paling hangat untuk beristirahat.",
+      "Laporan cuaca malam ini: di luar lagi gerimis adem sekitar 21 derajat. Paling pas emang nyantai di dalem ruangan hangat kayak gini.",
   },
   {
     digit: 3,
     label: "Catatan Sejarah Kamera Instan",
     message:
-      "Pada tahun 1947, Edwin Land menciptakan kamera polaroid setelah putrinya yang berusia 3 tahun bertanya mengapa ia tidak bisa langsung melihat foto yang baru saja dijepret.",
+      "Fun fact nih: tahun 1947, Edwin Land bikin kamera polaroid gara-gara anaknya yang masih umur 3 tahun nanya kenapa fotonya nggak bisa langsung dilihat abis dijepret.",
   },
   {
     digit: 4,
-    label: "Pesan Refleksi Diri",
+    label: "Pesan Santai",
     message:
-      "Berhentilah sejenak dari hiruk-pikuk dunia modern. Sentuhlah barang-barang fisik ini, dengarkan detak waktu, dan temukan kembali kedamaian dalam kesederhanaan.",
+      "Istirahat sebentar dari notif HP yang nggak ada habisnya. Coba klik barang-barang di ruangan ini, santai aja kayak lagi main di kamar tahun 80-an.",
   },
 ];
 

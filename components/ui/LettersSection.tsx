@@ -44,14 +44,13 @@ export function LettersSection() {
       {/* Top Banner with Daily Random Trigger */}
       <div className="flex flex-col items-start justify-between gap-4 rounded-[1.6rem] border border-amber-300/20 bg-gradient-to-r from-amber-500/10 via-amber-200/[0.04] to-transparent p-6 backdrop-blur-xl sm:flex-row sm:items-center sm:p-7">
         <div>
-          <p className="eyebrow text-amber-200/80">Sains, Fantasi, dan Ketenangan</p>
+          <p className="eyebrow text-amber-200/80">Sains, Khayalan, &amp; Obrolan Santai</p>
           <h2 className="mt-1 font-display text-2xl text-white sm:text-3xl">
             Lembar Pengingat
           </h2>
           <p className="mt-2 max-w-xl text-xs leading-relaxed text-white/70 sm:text-sm">
-            Kumpulan catatan hening tentang keajaiban alam semesta, logika kehidupan,
-            dan ruang aman untuk imajinasimu. Ditulis langsung untuk menemanimu
-            beristirahat malam ini.
+            Catatan ringan soal fakta keren alam semesta, cara kerja pikiran, dan
+            khayalan santai buat nemenin kamu istirahat malam ini.
           </p>
         </div>
         <button
@@ -59,7 +58,7 @@ export function LettersSection() {
           onClick={handleOpenRandom}
           type="button"
         >
-          <span>Buka Pengingat untuk Malam Ini</span>
+          <span>Buka 1 Catatan Acak</span>
           <span>✦</span>
         </button>
       </div>
@@ -193,10 +192,10 @@ export function LettersSection() {
             <div className="mt-8 border-t border-[#ded3be] pt-5 flex items-end justify-between">
               <div>
                 <p className="font-display text-lg text-[#29221a]">
-                  Catatan Ruang Tenang
+                  Catatan Santai
                 </p>
                 <p className="text-[0.62rem] uppercase tracking-wider text-[#8b7a66]">
-                  Ditulis untuk menemanimu malam ini
+                  Buat temen rehat malam ini
                 </p>
               </div>
 

@@ -24,16 +24,16 @@ const moods = [
   { id: "campur", label: "Campur", symbol: "◌" },
 ];
 const prompts = [
-  "Mimpi kecil apa yang ingin kamu rawat, meski belum tahu kapan terwujud?",
-  "Jika hatimu punya cuaca hari ini, seperti apa langitnya?",
-  "Tempat seperti apa yang ingin kamu kunjungi dalam imajinasi malam ini?",
-  "Hal sederhana apa yang ingin kamu ingat dari hari ini?",
-  "Jika bisa mengirim catatan untuk dirimu di masa depan, apa yang ingin kamu titipkan?",
-  "Warna apa yang paling dekat dengan suasana pikiranmu sekarang?",
-  "Apa yang ingin kamu lepaskan agar punya ruang untuk sesuatu yang baru?",
-  "Suara atau keheningan apa yang paling menenangkan jiwamu akhir-akhir ini?",
-  "Bintang atau harapan rahasia apa yang masih kamu pandang diam-diam?",
-  "Jika malam ini kamu bisa beristirahat tanpa cemas, apa yang ingin kamu katakan pada dirimu?",
+  "Mimpi kecil apa yang masih pengen kamu kejar pelan-pelan, meski belum tahu kapan kesampaian?",
+  "Kalau suasana hatimu hari ini lagi jadi cuaca, langitnya lagi cerah, mendung, atau gerimis?",
+  "Tempat kayak gimana yang paling pengen kamu kunjungin kalau lagi pengen kabur sebentar dari rutinitas?",
+  "Hal sepele apa hari ini yang bikin kamu sedikit senyum?",
+  "Kalau bisa titip satu pesan pendek buat dirimu tahun depan, mau bilang apa?",
+  "Warna apa yang paling pas nggambarin isi kepalamu sekarang?",
+  "Apa yang pengen kamu ikhlaskan malam ini biar besok nggak jadi beban lagi?",
+  "Suara atau suasana tenang apa yang paling bikin kamu nyaman akhir-akhir ini?",
+  "Ada nggak harapan kecil yang masih sering kamu simpen sendiri dalam hati?",
+  "Kalau malam ini bisa tidur tanpa mikirin beban apa-apa, kira-kira kamu mau bilang apa ke diri sendiri?",
 ];
 
 const starCategories: { id: StarCategory; label: string; icon: string }[] = [
@@ -187,15 +187,16 @@ export function DreamJournalExperience() {
       <div aria-hidden="true" className="dream-orb dream-orb-one" />
       <div aria-hidden="true" className="dream-orb dream-orb-two" />
       <section className="relative z-10 mx-auto max-w-5xl">
-        <p className="eyebrow">ruang untuk mendengarkan dirimu</p>
+        <p className="eyebrow">tempat cerita sama diri sendiri</p>
         <div className="mt-4 max-w-3xl">
           <h1 className="font-display text-5xl leading-none tracking-[-0.035em] text-[#f7f0e7] sm:text-7xl">
             Jurnal &amp;
             <span className="text-[#cbb9dd]"> Harapan.</span>
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
-            Tak perlu menulis dengan sempurna. Tuliskan pikiranmu, lipat menjadi
-            bintang di toples kaca, atau buka lembar pengingat yang meneduhkan jiwa.
+            Nggak perlu nulis rapi-rapi. Tulis aja apa yang lagi ada di kepala,
+            lipat jadi bintang buat disimpan di toples kaca, atau buka lembar
+            pengingat santai.
           </p>
         </div>
 
@@ -476,8 +477,8 @@ export function DreamJournalExperience() {
               ) : (
                 <p className="mt-5 rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-sm text-white/50">
                   {ready
-                    ? "Belum ada catatan. Satu kalimat kecil bisa menjadi awal."
-                    : "Membuka lembar jurnalmu..."}
+                    ? "Belum ada catatan nih. Mulai dari satu kalimat pendek aja dulu."
+                    : "Lagi buka catatan jurnalmu..."}
                 </p>
               )}
             </section>

@@ -44,28 +44,28 @@ const games: {
     id: "chimes",
     number: "04",
     title: "Lonceng Angin",
-    description: "Sentuh genta kristal untuk melantunkan nada lembut penenang pikiran.",
+    description: "Klik genta buat mainin nada-nada lembut yang bikin pikiran lebih rileks.",
     symbol: "🎐",
   },
   {
     id: "lanterns",
     number: "05",
     title: "Lentera Malam",
-    description: "Tuliskan harapan kecil, nyalakan lentera, dan biarkan terbang ke angkasa.",
+    description: "Tulis harapan kecil, nyalain lentera, terus biarin terbang naik ke langit.",
     symbol: "🏮",
   },
   {
     id: "prism",
     number: "06",
     title: "Prisma Cahaya Bintang",
-    description: "Atur sudut pantulan prisma untuk memandu berkas foton menyalakan mercusuar kosmik.",
+    description: "Putar sudut prisma buat ngarahin berkas cahaya sampai ke mercusuar.",
     symbol: "⟡",
   },
   {
     id: "starlight_canvas",
     number: "07",
     title: "Kanvas Rasi Mandiri",
-    description: "Taburkan bintang di langit malam, sambungkan garis cahaya, dan namai konstelasi karyamu.",
+    description: "Taruh bintang di langit malam, sambungin garisnya, terus kasih nama sendiri.",
     symbol: "🌌",
   },
 ];
@@ -78,15 +78,15 @@ export function MiniGamesExperience() {
       <div aria-hidden="true" className="dream-orb dream-orb-one" />
       <div aria-hidden="true" className="dream-orb dream-orb-two" />
       <section className="relative z-10 mx-auto max-w-6xl">
-        <p className="eyebrow">bermain tanpa perlu terburu-buru</p>
+        <p className="eyebrow">main santai tanpa perlu buru-buru</p>
         <div className="mt-4 max-w-3xl">
           <h1 className="font-display text-5xl leading-none tracking-[-0.035em] text-[#f7f0e7] sm:text-7xl">
             Ruang
             <span className="text-[#cbb9dd]"> bermain.</span>
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
-            Pengalaman kecil untuk menenangkan napas, melatih ingatan,
-            melantunkan harmoni, atau menerbangkan harapan ke langit malam.
+            Game kecil buat ngatur napas, latihan fokus ringan, mainin nada
+            santai, atau nerbangin harapan ke langit malam.
           </p>
         </div>
 
@@ -552,10 +552,10 @@ function WindChimesGame() {
 
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className="eyebrow">harmoni nada kristal & ketenangan</p>
+      <p className="eyebrow">mainin nada santai</p>
       <h2 className="mt-2 font-display text-3xl text-white sm:text-4xl">Lonceng Angin</h2>
       <p className="mt-2 text-sm text-white/55">
-        Sentuh atau klik genta untuk melantunkan nada lembut, atau gunakan tombol angka keyboard (1–6).
+        Klik atau ketuk genta buat bunyiin nadanya, atau pencet tombol angka di keyboard (1 sampai 6).
       </p>
 
       <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -695,10 +695,10 @@ function LanternsGame() {
 
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className="eyebrow">pelepasan doa & pendar cahaya</p>
+      <p className="eyebrow">terbangin harapan kecil</p>
       <h2 className="mt-2 font-display text-3xl text-white sm:text-4xl">Lentera Malam</h2>
       <p className="mt-2 text-sm text-white/55">
-        Tuliskan satu harapan atau mimpi kecilmu, nyalakan lentera, dan biarkan membubung tinggi ke langit senyap.
+        Tulis satu harapan atau hal kecil yang lagi kamu pengenin, nyalain lenteranya, terus biarin naik pelan-pelan ke langit.
       </p>
 
       {/* Night Sky Box */}
@@ -1122,7 +1122,7 @@ function PrismLightGame() {
           Prisma Cahaya Bintang
         </h2>
         <p className="mt-1 text-xs text-white/55">
-          Teka-teki alur optik: atur sudut pantulan prisma untuk memandu cahaya semesta.
+          Teka-teki santai: putar sudut prisma biar berkas cahaya nyampe ke mercusuar.
         </p>
       </div>
 
@@ -1704,7 +1704,7 @@ function StarlightCanvasGame() {
           Kanvas Rasi Mandiri
         </h2>
         <p className="mt-1 text-xs text-white/55">
-          Sentuh kanvas malam untuk menaruh bintang, sambungkan titik cahaya, dan namai konstelasi imajinasimu.
+          Klik kanvas malam buat naruh bintang, sambungin garisnya, terus kasih nama rasi buatanmu sendiri.
         </p>
       </div>
 

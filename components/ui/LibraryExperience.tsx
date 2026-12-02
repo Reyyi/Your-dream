@@ -132,7 +132,7 @@ export function LibraryExperience() {
       <div aria-hidden="true" className="dream-orb dream-orb-one" />
       <div aria-hidden="true" className="dream-orb dream-orb-two" />
       <section className="relative z-10 mx-auto max-w-6xl">
-        <p className="eyebrow">rak cerita fantasi dan pengetahuan</p>
+        <p className="eyebrow">rak cerita santai dan fakta seru</p>
         <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-none tracking-[-0.035em] text-[#f7f0e7]">
@@ -140,8 +140,8 @@ export function LibraryExperience() {
               <span className="text-[#cbb9dd]"> kecil.</span>
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
-              Pilih sampul yang memanggilmu. Kisah fantasi dan pengetahuan nyata
-              menunggu untuk dibuka, satu halaman setiap kali.
+              Pilih aja buku yang paling bikin penasaran. Ada cerita pendek ringan
+              sama bacaan fakta seru yang enak dibaca sambil santai.
             </p>
           </div>
           <label className="w-full md:max-w-xs">
@@ -176,7 +176,7 @@ export function LibraryExperience() {
             <span aria-hidden="true" className="continue-mark">↗</span>
             <span>
               <span className="block text-[0.58rem] uppercase tracking-[0.2em] text-white/45">
-                lanjutkan perjalanan
+                lanjutin bacaan
               </span>
               <span className="mt-1 block text-sm text-white/85">
                 {libraryEntries.find(
@@ -235,8 +235,8 @@ export function LibraryExperience() {
                         <span className="book-cover-title">{entry.title}</span>
                         <span className="book-cover-category">
                           {entry.category === "Fantasi"
-                            ? "Kisah fantasi"
-                            : "Buku pengetahuan"}
+                            ? "Cerita santai"
+                            : "Fakta seru"}
                         </span>
                       </span>
                       <span className="book-cover-edition" aria-hidden="true">
@@ -295,9 +295,9 @@ export function LibraryExperience() {
           <p className="mt-12 rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center text-sm text-white/55">
             {filter === "Tersimpan"
               ? storageReady
-                ? "Belum ada buku tersimpan. Tandai buku dengan ikon hati untuk menemukannya lagi."
-                : "Membuka rak bukumu..."
-              : "Belum ada bacaan yang cocok. Coba kata kunci lain."}
+                ? "Belum ada buku yang disimpan nih. Klik ikon hati kalau ada bacaan yang mau kamu simpan."
+                : "Lagi buka rak bukumu..."
+              : "Nggak ketemu bacaan yang cocok. Coba cari kata lain aja."}
           </p>
         )}
       </section>
@@ -407,7 +407,7 @@ export function LibraryExperience() {
                 </button>
               )}
             </div>
-            <p className="reader-hint">Gunakan tombol panah kiri/kanan untuk membalik halaman.</p>
+            <p className="reader-hint">Bisa pakai tombol panah kiri/kanan di keyboard buat balik halaman.</p>
           </article>
         </div>
       )}

@@ -19,8 +19,8 @@ const TIME_WHISPERS: Record<TimeBracketId, TimeBracketData> = {
     label: "Bisikan Pagi",
     quotes: [
       "Matahari mulai naik. Bawa satu harapan kecilmu hari ini, pelan-pelan saja.",
-      "Awali pagimu dengan tenang, tidak perlu terburu-buru mengejar dunia.",
-      "Pagi hari selalu membawa lembaran baru yang bersih untuk melangkah kembali.",
+      "Mulai paginya santai aja, nggak usah buru-buru kayak dikejar jadwal.",
+      "Pagi selalu punya rasa baru. Ambil napas sebentar sebelum mulai aktivitas.",
     ],
   },
   siang: {
@@ -28,8 +28,8 @@ const TIME_WHISPERS: Record<TimeBracketId, TimeBracketData> = {
     label: "Bisikan Siang",
     quotes: [
       "Di tengah teriknya hari, jangan lupa ambil jeda untuk bernapas sejenak.",
-      "Jika harimu terasa padat, beristirahat sejenak bukanlah tanda menyerah.",
-      "Cukupkan sejenak kesibukanmu untuk meneguk air dan menenangkan pikiran.",
+      "Kalau siang ini lagi padet banget, berhenti sebentar buat minum air nggak bikin kamu kalah kok.",
+      "Istirahat lima menit dulu nggak apa-apa, kerjaannya tetep nungguin.",
     ],
   },
   senja: {
@@ -37,8 +37,8 @@ const TIME_WHISPERS: Record<TimeBracketId, TimeBracketData> = {
     label: "Bisikan Senja",
     quotes: [
       "Langit mulai berganti warna. Terima kasih sudah bertahan sejauh ini hari ini.",
-      "Senja mengingatkan bahwa setiap hari yang lelah pun bisa berakhir dengan indah.",
-      "Lepaskan beban yang tidak perlu kamu bawa pulang ke waktu istirahatmu.",
+      "Udah sore nih. Sebentar lagi waktunya naruh semua capek hari ini.",
+      "Hari yang ribet juga ujung-ujungnya ketemu sore yang tenang kok.",
     ],
   },
   malam: {
@@ -46,9 +46,9 @@ const TIME_WHISPERS: Record<TimeBracketId, TimeBracketData> = {
     label: "Bisikan Malam",
     quotes: [
       "Di bawah langit malam yang sama, beristirahatlah. Mimpimu tidak akan pergi ke mana-mana.",
-      "Malam bukanlah pengingat tentang apa yang belum tercapai, melainkan ruang teduh untuk bernapas sejenak.",
-      "Jika hari ini terasa melelahkan, ketahuilah bahwa kelelahanmu berharga. Kamu sudah bertahan dengan sangat baik.",
-      "Istirahatkan pikiranmu malam ini, biarkan semesta yang menjaga rotasi bumi hingga fajar tiba.",
+      "Kalau hari ini rasanya berat banget, nggak apa-apa. Tidur dulu aja, besok dipikirin lagi.",
+      "Udah malam, waktunya matiin notif yang bikin kepala penuh. Kamu udah lakuin yang terbaik hari ini.",
+      "Istirahat yang nyenyak ya. Urusan yang belum kelar boleh banget dilanjutin besok pagi.",
     ],
   },
 };

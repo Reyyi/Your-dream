@@ -215,7 +215,7 @@ export function SoundscapePanel() {
             </div>
 
             <p className="mt-5 text-center text-[0.62rem] text-white/35">
-              Ditenun dengan Web Audio API murni · Tenang & tanpa kuota
+              Dibuat langsung pakai audio browser · Ringan &amp; hemat kuota
             </p>
           </div>
         </div>

@@ -182,7 +182,7 @@ export function TimeCapsuleExperience() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-            Ruang sunyi untuk mengukir pesan, harapan, dan penemuan hidupmu ke dalam piringan emas kosmik, lalu melepaskannya mengembara melintasi samudra ruang hampa selamanya.
+            Tempat buat nyimpen pesan, harapan, atau cerita kecilmu ke dalam piringan emas virtual, lalu membiarkannya terbang jauh melewati ruang angkasa.
           </p>
 
           {/* Key Metric Pills */}
@@ -464,10 +464,10 @@ export function TimeCapsuleExperience() {
                   MODUL PELUNCURAN WAHANA ANTARBINTANG
                 </span>
                 <h2 className="mt-1 font-display text-2xl text-[#fff8ee] sm:text-3xl">
-                  Tuliskan Pesan Abadimu
+                  Tulis Pesan Buat Masa Depan
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-white/70 sm:text-sm">
-                  Apa yang ingin kamu titipkan pada kesunyian antariksa? Pesan ini akan disimpan ke dalam piringan emas dan mulai mengarungi alam semesta dengan kecepatan 17 km per detik.
+                  Lagi pengen nitip pesan atau pengingat apa buat dirimu nanti? Pesanmu bakal disimpan ke piringan emas dan ikut terbang melaju 17 km per detik.
                 </p>
               </div>
 
@@ -549,7 +549,7 @@ export function TimeCapsuleExperience() {
                   <textarea
                     className="w-full rounded-2xl border border-white/15 bg-white/[0.04] p-4 text-sm leading-relaxed text-[#fff8ee] placeholder-white/30 focus:border-amber-300 focus:outline-none min-h-[140px]"
                     onChange={(e) => setContent(e.target.value)}
-                    placeholder="Tuliskan mimpimu, rasa syukur atas napas hari ini, nasihat yang ingin kamu ingat sepuluh tahun lagi, atau kekagumanmu pada misteri semesta..."
+                    placeholder="Tulis mimpimu, hal yang lagi kamu syukuri hari ini, atau pesan santai buat dirimu beberapa tahun lagi..."
                     required
                     value={content}
                   />
@@ -676,10 +676,10 @@ export function TimeCapsuleExperience() {
 
                 <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
                   <h4 className="font-semibold text-amber-200 text-sm">
-                    4. Nilai Filosofis Kapsul Waktu
+                    4. Kenapa Seru Bikin Kapsul Waktu?
                   </h4>
                   <p className="mt-2 text-xs leading-relaxed text-white/70">
-                    Menuliskan pesan ke ruang antariksa bukan sekadar tentang apakah ada yang membacanya di seberang sana, melainkan tindakan refleksi mendalam tentang siapa diri kita saat ini, apa yang kita syukuri, dan harapan apa yang ingin kita rawat bagi masa depan.
+                    Nulis pesan buat masa depan itu bukan cuma soal ada yang baca nanti atau nggak, tapi cara seru buat berhenti sebentar dan ngerenungin lagi siapa kita hari ini sama apa yang lagi kita harepin.
                   </p>
                 </div>
               </div>

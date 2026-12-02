@@ -165,7 +165,7 @@ export function CinematicIntro({ onFinished }: { onFinished?: () => void }) {
             stage >= 2 ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
           }`}
         >
-          &quot;Selamat datang. Luangkan waktu sejenak untuk santai, membaca cerita, atau sekadar melepas lelah.&quot;
+          &quot;Selamat datang. Tarik napas sebentar, baca cerita santai, atau sekadar lepasin lelah dulu.&quot;
         </p>
 
         {/* Interactive Dream Entrance CTA Button */}

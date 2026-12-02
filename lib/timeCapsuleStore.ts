@@ -33,25 +33,25 @@ export const CATEGORY_METADATA: Record<
     label: "Refleksi Hidup",
     icon: "☾",
     accent: "from-blue-400 to-indigo-500",
-    description: "Perjalanan batin dan pembelajaran tentang ketabahan hidup",
+    description: "Cerita soal perjalanan dan pelajaran hidup sejauh ini",
   },
   harapan: {
     label: "Harapan Masa Depan",
     icon: "✧",
     accent: "from-amber-300 to-yellow-500",
-    description: "Cita-cita dan impian yang dilepaskan ke pelukan masa depan",
+    description: "Target kecil atau mimpi yang pengen kejadian nanti",
   },
   keheningan: {
-    label: "Keheningan Jiwa",
+    label: "Pikiran Tenang",
     icon: "◌",
     accent: "from-emerald-400 to-teal-500",
-    description: "Helaan napas damai dan ketenangan yang ingin diabadikan",
+    description: "Catatan santai pas kepala lagi tenang atau butuh jeda",
   },
   sains: {
-    label: "Kebenaran Semesta",
+    label: "Fakta Semesta",
     icon: "◈",
     accent: "from-purple-400 to-fuchsia-500",
-    description: "Catatan sains, logika alam, dan kekaguman pada struktur kosmik",
+    description: "Catatan sains dan hal-hal keren soal cara kerja semesta",
   },
 };
 
