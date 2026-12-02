@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { libraryEntries } from "@/lib/library";
 import type { LibraryCategory, LibraryEntry } from "@/lib/library";
 
@@ -53,9 +54,13 @@ export function LibraryExperience() {
     useState<LibraryPreferences>(emptyPreferences);
   const [storageReady, setStorageReady] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
+  const [mounted, setMounted] = useState(false);
+  const pageCopyRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const filters: Filter[] = ["Semua", "Fantasi", "Pengetahuan", "Tersimpan"];
 
   useEffect(() => {
+    setMounted(true);
     try {
       setPreferences(readPreferences());
     } catch {
@@ -101,14 +106,29 @@ export function LibraryExperience() {
 
   useEffect(() => {
     if (!selected) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelected(null);
       if (event.key === "ArrowLeft") changePage(page - 1);
       if (event.key === "ArrowRight") changePage(page + 1);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [changePage, page, selected]);
+
+  useEffect(() => {
+    if (pageCopyRef.current) {
+      pageCopyRef.current.scrollTop = 0;
+    }
+  }, [page, selected]);
 
   const entries = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -302,115 +322,158 @@ export function LibraryExperience() {
         )}
       </section>
 
-      {selected && (
-        <div
-          className="reader-backdrop"
-          onClick={() => setSelected(null)}
-          role="presentation"
-        >
-          <article
-            aria-labelledby="reader-title"
-            aria-modal="true"
-            className={`reader-panel ${warmPage ? "reader-warm" : ""}`}
-            onClick={(event) => event.stopPropagation()}
-            role="dialog"
+      {mounted &&
+        selected &&
+        createPortal(
+          <div
+            className="reader-backdrop"
+            onClick={() => setSelected(null)}
+            role="presentation"
           >
-            <div className="reader-toolbar">
-              <span className="eyebrow">{selected.category} · {selected.readTime}</span>
-              <div className="flex items-center gap-2">
-                <button
-                  aria-label="Perkecil teks"
-                  className="reader-tool"
-                  onClick={() => setFontScale((value) => Math.max(0.85, value - 0.1))}
-                  type="button"
-                >
-                  A−
-                </button>
-                <button
-                  aria-label="Perbesar teks"
-                  className="reader-tool"
-                  onClick={() => setFontScale((value) => Math.min(1.3, value + 0.1))}
-                  type="button"
-                >
-                  A+
-                </button>
-                <button
-                  aria-label={warmPage ? "Gunakan halaman malam" : "Gunakan halaman hangat"}
-                  className="reader-tool hidden sm:inline-flex"
-                  onClick={() => setWarmPage((value) => !value)}
-                  type="button"
-                >
-                  {warmPage ? "☼" : "☾"}
-                </button>
-                <button
-                  aria-label="Tutup bacaan"
-                  className="reader-tool"
-                  onClick={() => setSelected(null)}
-                  type="button"
-                >
-                  Tutup
-                </button>
+            <article
+              aria-labelledby="reader-title"
+              aria-modal="true"
+              className={`reader-panel ${warmPage ? "reader-warm" : ""}`}
+              onClick={(event) => event.stopPropagation()}
+              role="dialog"
+            >
+              <div className="reader-toolbar">
+                <span className="eyebrow">
+                  {selected.category} · {selected.readTime}
+                </span>
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <button
+                    aria-label="Perkecil teks"
+                    className="reader-tool"
+                    onClick={() => setFontScale((value) => Math.max(0.85, value - 0.1))}
+                    type="button"
+                  >
+                    A−
+                  </button>
+                  <button
+                    aria-label="Perbesar teks"
+                    className="reader-tool"
+                    onClick={() => setFontScale((value) => Math.min(1.3, value + 0.1))}
+                    type="button"
+                  >
+                    A+
+                  </button>
+                  <button
+                    aria-label={warmPage ? "Gunakan halaman malam" : "Gunakan halaman hangat"}
+                    className="reader-tool"
+                    onClick={() => setWarmPage((value) => !value)}
+                    title={warmPage ? "Mode malam" : "Mode kertas hangat"}
+                    type="button"
+                  >
+                    {warmPage ? "☼" : "☾"}
+                  </button>
+                  <button
+                    aria-label="Tutup bacaan"
+                    className="reader-tool"
+                    onClick={() => setSelected(null)}
+                    type="button"
+                  >
+                    Tutup
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className="reader-progress" aria-label={`Halaman ${page + 1} dari ${selected.content.length}`}>
-              <span style={{ width: `${((page + 1) / selected.content.length) * 100}%` }} />
-            </div>
-            <div className="reader-book">
-              <div className="reader-page-art" aria-hidden="true">
-                <span className="reader-art-symbol">{selected.cover}</span>
-                <span className="reader-art-label">YOUR DREAM LIBRARY</span>
-              </div>
-              <div className="reader-page-copy">
-                <p className="reader-page-number">HALAMAN {String(page + 1).padStart(2, "0")}</p>
-                <h2 className="reader-title" id="reader-title">{selected.title}</h2>
-                <p className="reader-description">{selected.description}</p>
-                <p className="reader-paragraph" style={{ fontSize: `${1.02 * fontScale}rem` }}>
-                  {selected.content[page]}
-                </p>
-                <p className="reader-page-count">
-                  {page + 1} / {selected.content.length}
-                </p>
-              </div>
-            </div>
-            <div className="reader-footer">
-              <button
-                className="reader-tool"
-                disabled={page === 0}
-                onClick={() => changePage(page - 1)}
-                type="button"
+              <div
+                className="reader-progress"
+                aria-label={`Halaman ${page + 1} dari ${selected.content.length}`}
               >
-                ← Sebelumnya
-              </button>
-              <button
-                aria-pressed={preferences.bookmarks.includes(selected.id)}
-                className="reader-tool"
-                onClick={() => toggleBookmark(selected)}
-                type="button"
+                <span style={{ width: `${((page + 1) / selected.content.length) * 100}%` }} />
+              </div>
+              <div
+                className="reader-book"
+                onTouchEnd={(event) => {
+                  if (touchStartX.current === null) return;
+                  const delta = event.changedTouches[0].clientX - touchStartX.current;
+                  touchStartX.current = null;
+                  if (Math.abs(delta) > 48) {
+                    if (delta < 0) changePage(page + 1);
+                    else changePage(page - 1);
+                  }
+                }}
+                onTouchStart={(event) => {
+                  touchStartX.current = event.touches[0].clientX;
+                }}
               >
-                {preferences.bookmarks.includes(selected.id) ? "♥ Tersimpan" : "♡ Simpan"}
-              </button>
-              {page < selected.content.length - 1 ? (
+                <div className="reader-page-art" aria-hidden="true">
+                  <span className="reader-art-symbol">{selected.cover}</span>
+                  <span className="reader-art-label">YOUR DREAM LIBRARY</span>
+                </div>
+                <div className="reader-page-copy" ref={pageCopyRef}>
+                  <p className="reader-page-number">HALAMAN {String(page + 1).padStart(2, "0")}</p>
+                  <h2 className="reader-title" id="reader-title">
+                    {selected.title}
+                  </h2>
+                  <p className="reader-description">{selected.description}</p>
+                  <p className="reader-paragraph" style={{ fontSize: `${1.02 * fontScale}rem` }}>
+                    {selected.content[page]}
+                  </p>
+                  <p className="reader-page-count">
+                    {page + 1} / {selected.content.length}
+                  </p>
+                </div>
+              </div>
+              <div className="reader-footer">
                 <button
-                  className="reader-next"
-                  onClick={() => changePage(page + 1)}
+                  className="reader-tool"
+                  disabled={page === 0}
+                  onClick={() => changePage(page - 1)}
                   type="button"
                 >
-                  Halaman berikutnya <span aria-hidden="true">→</span>
+                  ← Sebelumnya
                 </button>
-              ) : (
                 <button
-                  className="reader-next"
-                  onClick={() => setSelected(null)}
+                  aria-label={
+                    preferences.bookmarks.includes(selected.id)
+                      ? "Hapus dari tersimpan"
+                      : "Simpan buku"
+                  }
+                  aria-pressed={preferences.bookmarks.includes(selected.id)}
+                  className="reader-tool"
+                  onClick={() => toggleBookmark(selected)}
                   type="button"
                 >
-                  Selesai membaca <span aria-hidden="true">✓</span>
+                  <span className="sm:hidden">
+                    {preferences.bookmarks.includes(selected.id) ? "♥" : "♡"}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {preferences.bookmarks.includes(selected.id) ? "♥ Tersimpan" : "♡ Simpan"}
+                  </span>
                 </button>
-              )}
-            </div>
-            <p className="reader-hint">Bisa pakai tombol panah kiri/kanan di keyboard buat balik halaman.</p>
-          </article>
-        </div>
-      )}
+                {page < selected.content.length - 1 ? (
+                  <button
+                    className="reader-next"
+                    onClick={() => changePage(page + 1)}
+                    type="button"
+                  >
+                    <span className="sm:hidden">Berikutnya →</span>
+                    <span className="hidden sm:inline">
+                      Halaman berikutnya <span aria-hidden="true">→</span>
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    className="reader-next"
+                    onClick={() => setSelected(null)}
+                    type="button"
+                  >
+                    <span className="sm:hidden">Selesai ✓</span>
+                    <span className="hidden sm:inline">
+                      Selesai membaca <span aria-hidden="true">✓</span>
+                    </span>
+                  </button>
+                )}
+              </div>
+              <p className="reader-hint">
+                Geser halaman atau pakai tombol panah kiri/kanan buat balik halaman.
+              </p>
+            </article>
+          </div>,
+          document.body,
+        )}
     </main>
   );
 }
